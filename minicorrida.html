@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏁 Corrida do Relâmpago McQueen</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow: hidden;
+      background-color: #222;
+      font-family: "Comic Sans MS", cursive;
+      color: white;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-image: url('https://i.pinimg.com/1200x/05/73/c6/0573c66ab45313e68c567fe62f1873aa.jpg');
+      background-size: cover;
+      background-position: center;
+      animation: pista 5s linear infinite;
+    }
+
+    @keyframes pista {
+      from { background-position-y: 0; }
+      to { background-position-y: 100%; }
+    }
+
+    #carro {
+      position: absolute;
+      width: 130px;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .moeda {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background-image: url('https://cdn-icons-png.flaticon.com/512/138/138292.png');
+      background-size: cover;
+      animation: girar 1s linear infinite;
+    }
+
+    @keyframes girar {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    #hud {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+      font-size: 1.8em;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px 30px;
+      border-radius: 10px;
+    }
+
+    #fim {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3em;
+      text-align: center;
+      background: rgba(0,0,0,0.7);
+      padding: 30px;
+      border-radius: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="gameArea">
+    <div id="hud">
+      <div>💰 Moedas: <span id="score">0</span></div>
+      <div>⏱️ Tempo: <span id="tempo">30</span>s</div>
+    </div>
+    <img id="carro" src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEWO4Qmy502vIWMz6K0srYQpdOWop%2BWubcckJOzL6EzJAcZyYwsbI%2FigsaLp3IpsYf4UI%2B%2FLaKqNy4nAXHeakTl77QA39APytiJ%2FJA4Vq0QWM%2B6avF8Z%2BcZ4qWloNNEU5lLME67QX7hxwEQvf8Fy%2BrGGn23h2f3SqynoDjAkwiqrxGPURhIFB7lH9w7gGmaU6%2BtpbeLZw%2F0mNT6r6E%2FIlc6l8%2FwqPkCM6snSsJjNH5EQ%2B%2BZF9jnk97pHSIrmleWf9BipxMq04TwUw9DqKiZfKOE5xfHL%2Fch2W7D6chl2HrjTsYU53qnqADhbWQ9mDu6OnVRuq253fMwpNdERI1syi9c0L3oKNKw0I6nlzDyfvrWG1ad%2FpDqlmFoyCXoqwY46VLVVV5fsdzS1%2FEmHevLrY6M7fPv%2Ftq9hnj%2FUTdRf9tjrruloVFHAClKAzGkgzGdeRqZ%2FIthOgvpTTlKA4ttPc0LbdgY4NlxEaX7T0ZisM3aMngA%2BoMlQCC%2FeS7s3lWj12RiRE4HitqVL52dqErlRHxegdeB2P8sUeTD80xy%2FZO5hExbRPs4X1x7EjPdWbIGIdo4N9XPMDSKm4%2BEnzg%3D%3D&allow_caching=true&sz=w512" alt="Relâmpago McQueen" />
+    <div id="fim"></div>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById("gameArea");
+    const carro = document.getElementById("carro");
+    const scoreEl = document.getElementById("score");
+    const tempoEl = document.getElementById("tempo");
+    const fimEl = document.getElementById("fim");
+
+    let score = 0;
+    let tempo = 30;
+    let carroX = window.innerWidth / 2 - 50;
+    let carroY = window.innerHeight - 200;
+    const velocidade = 20; // 🚀 carro mais rápido
+    let jogoAtivo = true;
+
+    // Atualizar posição do carro
+    document.addEventListener("keydown", (e) => {
+      if (!jogoAtivo) return;
+
+      if (e.key === "ArrowLeft" && carroX > window.innerWidth * 0.25)
+        carroX -= velocidade;
+      if (e.key === "ArrowRight" && carroX < window.innerWidth * 0.75 - 100)
+        carroX += velocidade;
+      if (e.key === "ArrowUp" && carroY > 100)
+        carroY -= velocidade;
+      if (e.key === "ArrowDown" && carroY < window.innerHeight - 120)
+        carroY += velocidade;
+
+      carro.style.left = carroX + "px";
+      carro.style.top = carroY + "px";
+    });
+
+    // Criar moedas na pista
+    function criarMoeda() {
+      if (!jogoAtivo) return;
+      const moeda = document.createElement("div");
+      moeda.classList.add("moeda");
+      moeda.style.left =
+        Math.random() * (window.innerWidth * 0.5) + window.innerWidth * 0.25 + "px";
+      moeda.style.top = Math.random() * (window.innerHeight - 200) + "px";
+      gameArea.appendChild(moeda);
+
+      const intervalo = setInterval(() => {
+        const rectCarro = carro.getBoundingClientRect();
+        const rectMoeda = moeda.getBoundingClientRect();
+
+        if (
+          rectCarro.left < rectMoeda.right &&
+          rectCarro.right > rectMoeda.left &&
+          rectCarro.top < rectMoeda.bottom &&
+          rectCarro.bottom > rectMoeda.top
+        ) {
+          moeda.remove();
+          clearInterval(intervalo);
+          score++;
+          scoreEl.textContent = score;
+        }
+      }, 100);
+
+      setTimeout(() => moeda.remove(), 4000);
+    }
+
+    // Gerar moedas continuamente
+    const moedaLoop = setInterval(criarMoeda, 1200);
+
+    // Contagem regressiva
+    const cronometro = setInterval(() => {
+      if (!jogoAtivo) return;
+      tempo--;
+      tempoEl.textContent = tempo;
+
+      if (tempo <= 0) {
+        clearInterval(cronometro);
+        clearInterval(moedaLoop);
+        jogoAtivo = false;
+        fimEl.style.display = "block";
+        fimEl.innerHTML = `🏁 Fim de Corrida!<br>💰 Você pegou <strong>${score}</strong> moedas!<br><br>🔄 Atualize a página para jogar novamente.`;
+      }
+    }, 1000);
+  </script>
+   <button onclick="window.location.href=`areakids.html`">Voltar</button>
+</body>
+</html>

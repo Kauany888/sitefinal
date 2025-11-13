@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RacerVerse</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ======= ESTILO GERAL ======= */
+body {
+  background: linear-gradient(180deg, #012b47, #034b7b);
+  background-attachment: fixed;
+}
+html { scroll-behavior: smooth; }
+
+/* ======= NAVBAR ======= */
+.navbar.bg-light {
+  background-color: #001e31 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.navbar .nav-link { color: #f5f5f5 !important; }
+.navbar .nav-link:hover { color: #ffcc00 !important; }
+
+/* ======= BOLA DE PERFIL ======= */
+#profileBall {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: url('perfil.png') center/cover no-repeat;
+  border: 2px solid #ffcc00;
+  box-shadow: 0 0 15px rgba(255,0,0,0.7);
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-left: -35px;
+}
+#profileBall:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255,255,0,0.8);
+}
+
+/* ======= MENU CATEGORIAS RACERVERSE ======= */
+.menu-temas {
+  background: linear-gradient(145deg, #002a44, #001d33);
+  border: 2px solid #ffcc00;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  padding: 10px 0;
+  transition: all 0.3s ease-in-out;
+}
+.menu-temas b {
+  color: #ffcc00;
+  font-size: 16px;
+  margin-left: 12px;
+  text-shadow: 0 0 8px #ffcc00;
+}
+.menu-temas a.dropdown-item {
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.menu-temas a.dropdown-item:hover {
+  background: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  transform: translateX(4px);
+}
+.menu-temas hr.dropdown-divider {
+  border-top: 1px solid rgba(255, 204, 0, 0.3);
+  margin: 6px 0;
+}
+.dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.dropdown:hover .menu-temas {
+  box-shadow: 0 0 25px rgba(255, 204, 0, 0.6);
+}
+
+/* ======= FOOTER ======= */
+footer {
+  width: 100%;
+  background-color: #002f4b;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+}
+body {
+    font-family:'Orbitron',sans-serif;
+    margin:0;
+    background:#000;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ====== CABEÇALHO IGUAL AO RACERVERSE ORIGINAL ====== */
+  .navbar {
+    background-color: #003454;
+    padding: 0.6rem 1rem;
+    width: 100%;
+  }
+  .nav-link, .navbar-brand {
+    color: #fff !important;
+    font-weight: 500;
+  }
+  .navbar-brand span {
+    color: #FFD700;
+    font-weight: 600;
+  }
+  .navbar-brand img {
+    height: 40px;
+    margin-right: 8px;
+  }
+  .nav-link:hover {
+    color: #FFD700 !important;
+  }
+  .btn-area-kids {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #FFD700, #FFB700);
+    border: none;
+    color: #003454;
+    font-weight: bold;
+    padding: 8px 20px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+  }
+  .btn-area-kids:hover {
+    background: linear-gradient(90deg, #FFB700, #FF8C00);
+    transform: scale(1.05);
+  }
+  
+
+  /* ====== SEU CÓDIGO ORIGINAL ====== */
+  .container { width:1500px; }
+  .panel { background: rgba(20,20,20,0.9); border:2px solid #ffcc00; border-radius:20px; padding:25px; text-align:center; margin-top:40px; }
+  h2 { color:#ffcc00; margin-bottom:15px; }
+  input, button { width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:none; }
+  button { background:linear-gradient(90deg,#ffcc00,#ffaa00); color:#000; font-weight:bold; cursor:pointer; }
+  button:hover { background:linear-gradient(90deg,#ffaa00,#ff3300); }
+
+  canvas { background:#111; border:2px solid #ffcc00; border-radius:12px; display:block; margin:0 auto 10px; cursor:crosshair; }
+
+  .color-palette { display:flex; justify-content:center; gap:5px; margin-bottom:10px; }
+  .color-swatch { width:30px; height:30px; border-radius:50%; cursor:pointer; border:2px solid transparent; }
+  .color-swatch.active { border-color:#ffcc00; }
+
+  .profile-wrapper {
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    overflow:hidden;
+    margin:10px auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:transparent;
+  }
+  /* === MODAL ESTILO RACERVERSE === */
+/* === AJUSTE TAMANHO DO CRIADOR ASSISTENTE === */
+.modal-assistente {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #012b47;
+  border: 3px solid #ffcc00;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+  width: 900px;   /* 🔸 aumente aqui para mais largura (ex: 900px) */
+  height: 600px;  /* 🔸 aumente aqui para mais altura (ex: 650px) */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  z-index: 2000;
+  padding: 20px;
+}
+
+/* Área de mensagens */
+.modal-assistente .chat-area {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Input e botão */
+.modal-assistente .input-area {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-assistente input {
+  flex-grow: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.modal-assistente button {
+  padding: 10px 20px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-assistente button:hover {
+  background: #ffd84d;
+}
+
+
+/* ✨ Brilho de energia dourado */
+@keyframes aparecerModal {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-content h2 {
+  color: #ffcc00;
+  font-size: 26px;
+  text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffaa00;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.modal-content p {
+  font-size: 17px;
+  color: #e8f3ff;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+button.cancel {
+  background: #333;
+  color: #fff;
+  border: 1px solid #999;
+}
+
+button.cancel:hover {
+  background: #444;
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+button.buy {
+  background: linear-gradient(90deg, #ffb300, #ffd84d);
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+button.buy:hover {
+  background: linear-gradient(90deg, #ffd84d, #ffb300);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+  transform: scale(1.05);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #ffcc00;
+  transition: 0.3s;
+}
+
+.close:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ffcc00;
+}
+/* === MENU CATEGORIAS ESTILIZADO RACERVERSE === */
+.menu-temas {
+  background: linear-gradient(145deg, #002a44, #001d33);
+  border: 2px solid #ffcc00;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  padding: 10px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Título "Temas" */
+.menu-temas b {
+  color: #ffcc00;
+  font-size: 16px;
+  margin-left: 12px;
+  text-shadow: 0 0 8px #ffcc00;
+}
+
+/* Itens internos */
+.menu-temas a.dropdown-item {
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.menu-temas a.dropdown-item:hover {
+  background: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  transform: translateX(4px);
+}
+
+/* Linha divisória dourada suave */
+.menu-temas hr.dropdown-divider {
+  border-top: 1px solid rgba(255, 204, 0, 0.3);
+  margin: 6px 0;
+}
+
+/* Remove completamente o fundo e borda padrão do dropdown */
+.dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Efeito hover no bloco inteiro */
+.dropdown:hover .menu-temas {
+  box-shadow: 0 0 25px rgba(255, 204, 0, 0.6);
+}
+
+/* ✅ Faz o menu aparecer corretamente */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+
+  .profile { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+</style>
+</head>
+
+<body>
+<!-- LOGO -->
+<nav class="navbar navbar-light" style="background-color: #02365b;">
+  <div class="container-fluid d-flex align-items-center justify-content-start">
+    <img src="unnamed.png"
+         alt="Logo" width="70" height="70" class="me-2" />
+    <h1 style="color: rgb(255, 221, 0); font-family:'Times New Roman', Times, serif; margin: 0;">RacerVerse</h1>
+  </div>
+</nav>
+
+<!-- NAVBAR PRINCIPAL -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- ÍCONE DE PERFIL -->
+        <li class="nav-item d-flex align-items-center ms-3">
+          <a href="perfil1.html" id="profileBall" title="Perfil RacerVerse"></a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index1.html"><b>Home</b></a>
+        </li>
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button">
+    Categorias
+  </a>
+  <ul class="dropdown-menu show-menu" aria-labelledby="navbarDropdown">
+    <li>
+      <div class="menu-temas">
+        <h6 class="dropdown-header"><b>Temas</b></h6>
+        <hr class="dropdown-divider">
+        <a class="dropdown-item" href="velozesefuriosos.html">Velozes e Furiosos</a>
+        <hr class="dropdown-divider">
+        <a class="dropdown-item" href="mcqueen.html">Mcqueen</a>
+        <hr class="dropdown-divider">
+        <a class="dropdown-item" href="divergentes.html">Divergentes</a>
+      </div>
+    </li>
+  </ul>
+</li>
+
+        
+        <li class="nav-item">
+          <a class="nav-link text-muted" href="Loja.html">Loja</a>
+        </li>
+      <li class="nav-item">
+        <a class="nav-link text-muted" href="sistema.html">Sistema IA</a>
+      </li>  
+    </ul>
+    <div class="d-flex align-items-center">
+      <button class="btn-area-kids" type="button" onclick="window.location.href='areakids.html'">
+        Área Kids
+      </button>
+    </div>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="panel">
+    <h2>Criador de Assistente</h2>
+
+    <div class="profile-wrapper">
+      <img id="assistantPreview" class="profile" src="" alt=>
+    </div>
+    <h3 id="assistantNameDisplay">Nome do Assistente</h3>
+
+    <input type="text" id="assistantNameInput" placeholder="Nome do assistente">
+
+    <canvas id="canvasDraw" width="300" height="300"></canvas>
+
+    <div class="color-palette">
+      <button class="color-swatch active" style="background:#fff" data-color="#fff"></button>
+      <button class="color-swatch" style="background:#8B4513" data-color="#8B4513"></button>
+      <button class="color-swatch" style="background:#F5CBA7" data-color="#F5CBA7"></button>
+      <button class="color-swatch" style="background:#FF69B4" data-color="#FF69B4"></button>
+    </div>
+
+    <label for="lineWidthSlider">Tamanho do Pincel</label>
+    <input type="range" id="lineWidthSlider" min="1" max="50" value="5">
+
+    <button id="clearBtn">Limpar Canvas</button>
+
+    <label>Carregar uma foto:</label>
+    <input type="file" id="uploadPhoto" accept="image/*">
+
+    <button id="generateBtn">Gerar Assistente</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('canvasDraw');
+const ctx = canvas.getContext('2d');
+let isDrawing=false, lastX=0, lastY=0, lineWidth=5, currentColor='#fff';
+
+// Desenho
+canvas.addEventListener('mousedown', e => { isDrawing=true; [lastX,lastY]=[e.offsetX,e.offsetY]; });
+canvas.addEventListener('mousemove', e => {
+  if(!isDrawing) return;
+  ctx.strokeStyle=currentColor;
+  ctx.lineWidth=lineWidth;
+  ctx.lineCap='round';
+  ctx.shadowBlur=20;
+  ctx.shadowColor=currentColor;
+  ctx.beginPath();
+  ctx.moveTo(lastX,lastY);
+  ctx.lineTo(e.offsetX,e.offsetY);
+  ctx.stroke();
+  [lastX,lastY]=[e.offsetX,e.offsetY];
+});
+canvas.addEventListener('mouseup', ()=>isDrawing=false);
+canvas.addEventListener('mouseout', ()=>isDrawing=false);
+
+// Paleta de cores
+document.querySelectorAll('.color-swatch').forEach(s=>{
+  s.addEventListener('click', ()=>{
+    document.querySelectorAll('.color-swatch').forEach(c=>c.classList.remove('active'));
+    s.classList.add('active');
+    currentColor=s.dataset.color;
+  });
+});
+
+// Tamanho do pincel
+document.getElementById('lineWidthSlider').addEventListener('input', e=>lineWidth=parseInt(e.target.value));
+
+// Limpar canvas
+document.getElementById('clearBtn').addEventListener('click', ()=>ctx.clearRect(0,0,canvas.width,canvas.height));
+
+// Upload de foto
+document.getElementById('uploadPhoto').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = evt=>{
+      const img = new Image();
+      img.onload = ()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// Imagem simulada
+function simulateIAImage(){
+  const preDefinedImage = "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEV0G2buheQ3Nayb%2Fi4k%2B2ChV21Radj%2BtiuhViURTLaUFOV%2FTNDG4qYNCzhmnCJcqIFu7y9qaoHlZ9cO%2BXMqwkQp%2FxSyTk%2FHBTVN%2FIUWimIOEO9sTCoY2G8i%2FmUkK2Fhhf4ydZ37HRCA1ReVGPXVYUxpQROpZHTpulUztsCXsVBY%2BgAtVwBsfTqfdluKhhyqvZUlGm%2BVnt2reXLuh7n8OYycWn4yC3BSBqnWmd7iGEskCKt4mkCcR4v9B%2ByyOCO%2F%2BVRr3f6KvMRWM4w4VLqh8XVK0yeOo%2BZ0D1tXMXs7BI64zRfBIJYfDp42%2FFsgAuPlgIoi7hKQpbdUCwgB4WKlgazWk9pK7uDFUO4kDQUrVr7qjaUlyTbZ4Oows5GPyEASUAI6vRbCyW1rh8GAWANAAzHcx4XKi7uinWgLVAam%2FPoMLqRPJO%2BaHWwawBvhEsX3rz6tBcsuRojib0cFf%2Bx%2BJfXgRnGlZabcl7eqj0uvm%2FS2Gq5MopmCDgdzXXXkb6LmYvIWSvWariOuCueYJ3U9eFi0xoHzB%2BGPCQ2GWeeYAkLpwK%2FJaT0eaLGrVitPuivkWjJga0NNnbgk5KUP%2BJD2Dra3Y8KLEKTcBCxi&allow_caching=true&sz=w512";
+  return preDefinedImage;
+}
+
+// Gerar assistente
+document.getElementById('generateBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('assistantNameInput').value || "Assistente";
+  const image = simulateIAImage();
+  document.getElementById('assistantPreview').src = image;
+  document.getElementById('assistantNameDisplay').textContent = name;
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

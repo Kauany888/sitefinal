@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RacerVerse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<div class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Velozes e Furiosos</h2>
+    <p>Deseja comprar este modelo?</p>
+    <div class="buttons">
+      <button class="cancel">Cancelar</button>
+      <button class="buy">Comprar</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  font-family: 'Arial', sans-serif;
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #222;
+}
+
+.modal-content p {
+  margin-bottom: 25px;
+  font-size: 16px;
+  color: #555;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.cancel {
+  background: #ccc;
+  color: #333;
+}
+
+button.cancel:hover {
+  background: #bbb;
+}
+
+button.buy {
+  background: #007bff;
+  color: #fff;
+}
+
+button.buy:hover {
+  background: #0056b3;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #888;
+}
+
+.close:hover {
+  color: #555;
+}
+</style>
+
+<style>
+body {
+  background:
+    linear-gradient(
+      to bottom right,
+      rgba(10, 40, 80, 0.1),
+      rgba(0, 0, 0, 0.6)
+    ),
+    url("metal-textura.png") repeat;
+  background-size: 300px;
+  background-blend-mode: multiply;
+  color: #fff;
+  height: 100vh;
+  margin: 0;
+}
+  h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3.5rem;
+  color: #6bc5ff;
+  text-shadow:
+    0 0 5px #6bc5ff,
+    0 0 10px #3d8cff,
+    0 0 20px #0051ff;
+}
+
+
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.video-mcqueen {
+  width: 900px;
+  height: 400px;
+  object-fit: cover; /* mantém o enquadramento bonito */
+  border-radius: 10px; /* opcional */
+}
+.video-velozes {
+  width: 900px;
+  height: 400px;
+  object-fit: cover; /* mantém o enquadramento bonito */
+  border-radius: 10px; /* opcional */
+}
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+footer {
+  width: 100%;
+  background-color: #002f4b;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  position: relative;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+}
+.navbar.bg-light {
+  background-color: #001e31 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.navbar .nav-link {
+  color: #f5f5f5 !important;
+}
+
+.navbar .nav-link:hover {
+  color: #ffcc00 !important;
+}
+.highlight-text {
+  text-align: center;
+  color: #fff;
+  margin: 80px 0;
+  position: relative;
+}
+
+.highlight-text h2 {
+  font-size: 28px;
+  color: #ffcc00;
+  text-shadow: 0 0 15px #ffcc00;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.energy-line {
+  height: 4px;
+  width: 150px;
+  margin: 15px auto 0;
+  background: linear-gradient(90deg, #ffcc00, #ff3300, #ffcc00);
+  animation: flow 2s linear infinite;
+  border-radius: 5px;
+}
+
+@keyframes flow {
+  0% { background-position: 0 0; }
+  100% { background-position: 150px 0; }
+}
+
+.sobre-nos {
+  background: none;
+  padding: 0px;
+}
+.sobre-nos {
+  background: none;
+  padding:0;
+  text-align: left;
+}
+
+.sobre-nos h2 {
+  color: #ffffff;
+  font-size: 3rem;
+  text-shadow: 0 0 20px #ffffff, 0 0 40px #ffffff;
+  letter-spacing: 2px;
+}
+
+.sobre-nos h2 {
+  font-size: 42px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px #ffffff;
+  border-left: 5px solid #ffffff;
+  padding-left: 15px;
+}
+
+.sobre-nos p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: #e8f3ff;
+}
+
+/* Destaques em palavras */
+.sobre-nos strong {
+  color: #ffcc00;
+  text-shadow: 0 0 8px #ffcc00;
+}
+
+/* Efeito de movimento sutil */
+.sobre-nos:hover::before {
+  animation: glowMove 4s infinite alternate;
+}
+
+@keyframes glowMove {
+  from { left: -60px; opacity: 0.4; }
+  to { left: 100%; opacity: 0.8; }
+}
+/* === MENU CATEGORIAS ESTILIZADO RACERVERSE === */
+.menu-temas {
+  background: linear-gradient(145deg, #002a44, #001d33);
+  border: 2px solid #ffcc00;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  padding: 10px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Título "Temas" */
+.menu-temas b {
+  color: #ffcc00;
+  font-size: 16px;
+  margin-left: 12px;
+  text-shadow: 0 0 8px #ffcc00;
+}
+
+/* Itens internos */
+.menu-temas a.dropdown-item {
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.menu-temas a.dropdown-item:hover {
+  background: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  transform: translateX(4px);
+}
+
+/* Linha divisória dourada suave */
+.menu-temas hr.dropdown-divider {
+  border-top: 1px solid rgba(255, 204, 0, 0.3);
+  margin: 6px 0;
+}
+/* Remove completamente o fundo e borda padrão do dropdown */
+.dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Efeito hover no bloco inteiro */
+.dropdown:hover .menu-temas {
+  box-shadow: 0 0 25px rgba(255, 204, 0, 0.6);
+}
+#profileBall {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: url('perfil.png') center/cover no-repeat;
+  border: 2px solid #ffcc00;
+  box-shadow: 0 0 15px rgba(255,0,0,0.7);
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-left: -45px; /* ajusta a distância horizontal */
+}
+
+#profileBall:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255,255,0,0.8);
+}
+/* ======== BOTÃO DOURADO ÁREA KIDS ======== */
+.btn-area-kids {
+  background: linear-gradient(90deg, #ffb300, #ffd84d);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 20px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-area-kids:hover {
+  background: linear-gradient(90deg, #ffd84d, #ffb300);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+  transform: scale(1.05);
+}
+
+</style>
+
+<body style="background-color: #02365b;">
+<!--Inicio logo-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+   
+        <nav class="navbar navbar-light" style="background-color: #02365b;">
+            <div class="container-fluid d-flex align-items-center justify-content-start">
+              <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXdAlvE5sSTschrUYQ1ufib8qMWuKwIYrx636MdxG%2FO2Yxtsnheus9u%2FF5h7L%2BbTdmPSeKFppNvB9EYuLoFz42baI8dp3Bl8THmRUScvl4KGes06VxXZKoClWh3SUVmQ6vZDufGklzTeeZVrZh2IIz9V3NS2D0knaMgXoQT5oetxy5BHZOrsA5obzTUfxZIBa3tkw3MIBaa2iE6nuVSHcGDiwUVk%2FNJfbJ2BpcLKo%2B%2FqGTkObhYDNj60CkWqYWSEfLbjuoWZbbFO17hURRibwyoYq96egjvCexF6j27m8CRmunppkEGQMZMOaTse5ppGEJ%2BGNQVtynDUWqzgRWTkfUuQPPZwuSTmxoGVMLIW7wcUhhWXVfmk9ufxtp4G4nwDNk7fcilLhm%2F%2Fi5ZtmGCJjNu97zODwgeJ2GulP27vXVEb3d7DPdM4ZRURN0tKhHeslalVwl%2Bgwur2HvIL%2BExPhboAWnh%2Fz%2BnKiEHgWSYbaian%2FDNyaYtkw64M5tw79Z5fl%2BJ3t7MP5l%2FK8BAMZr7GnXEoGNx3evhCkAIzMK75HXBfJQSSyCdADqs5mf8zKdwspucuRpD2blzGhqpQqJjCFKR1gV4uNtz63Bg&allow_caching=true&sz=w512" alt="Logo" width="70" height="70" class="me-2" />
+              <h1 style="color: rgb(255, 221, 0); font-family:'Times New Roman', Times, serif; margin: 0;">RacerVerse</h1>
+            </div>
+            
+          </nav>
+         
+       
+<!--Inicio logo-->          
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+       
+        <li class="nav-item d-flex align-items-center ms-3">
+          <a href="perfil1.html" id="profileBall" class="d-flex align-items-center justify-content-center" title="Assistente RacerVerse">
+            <i class="bi bi-person"></i>
+          </a>
+        </li>
+        
+              <a class="nav-link active" aria-current="page" href="index1.html"><b>Home</b></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                 data-bs-toggle="dropdown" aria-expanded="false">
+                Categorias
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <div class="menu-temas">
+                  <li><a class="dropdown-item" href="#"><b>Temas</b></a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="velozesefuriosos.html">Velozes e Furiosos</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="mcqueen.html">Mcqueen</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="divergentes.html">Divergentes</a></li>
+                </div>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-muted" href="Loja.html">Loja</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-muted" href="sistema.html">Sistema IA</a>
+            </li>    
+          </ul>
+          <div class="d-flex align-items-center">
+            <button class="btn-area-kids" type="button" onclick="window.location.href='areakids.html'">
+              Área Kids
+            </button>
+          </div>
+
+          </form>
+        </div>
+      </div>
+    </nav>
+    <!-- Page content-->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Post content-->
+                <article>
+                    <!-- Post header-->
+                    <header class="mb-4">
+                        <!-- Post title-->
+                        <h1 class="fw-bolder mb-1" style="color: aliceblue;">Velozes e Furiosos</h1>
+                        
+                    </header>
+                    <!-- Preview image figure -->
+<figure class="mb-4">
+    <video class="img-fluid rounded" controls>
+        <source src="velozesefurioso.mp4" type="video/mp4">
+    </video>
+</figure>
+
+<!-- Post content -->
+<section class="mb-5" style="color: aliceblue;">
+    <p class="fs-5 mb-4">Entre no universo eletrizante de Velozes e Furiosos, agora transformado em uma experiência interativa inesquecível.</p>
+    <p class="fs-5 mb-4">Em Corrida Sem Limites, o jogador mergulha no coração do mundo das corridas ilegais, da adrenalina nas ruas e da família que nunca abandona ninguém. Reviva os momentos icônicos da franquia e crie sua própria história ao lado de Dom Toretto, Brian O’Conner, Letty, Mia, Roman e Han. Monte sua equipe, escolha seu carro e prove que velocidade é mais do que potência, é atitude, lealdade e coração.</p>
+    <p class="fs-5 mb-4">Os carros lendários estão todos aqui: desde os clássicos muscle cars até máquinas turbinadas de última geração, com opções de personalização total — pintura, neon, motor, adesivos e desempenho. Cada cenário foi inspirado em locais marcantes dos filmes: as ruas de Los Angeles, as curvas perigosas de Tóquio, as avenidas noturnas de Miami e até os desertos onde a velocidade desafia os limites da física.</p>
+    <h2 class="fw-bolder mb-4 mt-5">Prepare-se</h2>
+    <p class="fs-5 mb-4">Prepare-se para corridas cinematográficas, perseguições intensas, desafios online e missões em equipe. A cada vitória, você se aproxima mais do respeito das ruas e descobre que, no fim das contas, a verdadeira força vem da família.</p>
+    <p class="fs-5 mb-4">Acelere. Customize. Vença. Viva o legado. Velozes e Furiosos: Corrida Sem Limites — onde velocidade é só o começo.</p>
+</section>
+
+      
+     
+          <footer class="footer-full">
+            © 2025 RacerVerse | Desenvolvido por Divergentes
+          </footer>
+          
+          <style>
+          .footer-full {
+            position: relative; /* ou fixed, se quiser sempre visível */
+            left: 0;
+            bottom: 0;
+            width: 85vw; /* força ocupar toda a largura da janela */
+            background-color: #002f4b;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin: 0;
+            box-sizing: border-box;
+          }
+          </style>
+          
+          
+
+        
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+
+
+</script>
+  
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quebra-cabeça </title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ffc800;--surface:#0b1220}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;min-height:100vh;background:linear-gradient(180deg,#031024 0%, #06233a 100%);color:#e6eef6;display:flex;align-items:flex-start;gap:24px;padding:28px}
+    .panel{width:360px;background:rgba(255,255,255,0.03);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,0.45)}
+    h1{font-size:18px;margin:0 0 12px}
+    label{display:block;font-size:13px;margin:10px 0 6px;color:#bcd}
+    .image-options { display:flex; gap:8px; margin-bottom:12px; }
+    .thumb { width:80px; height:60px; object-fit:cover; cursor:pointer; border:2px solid transparent; border-radius:6px; }
+    .thumb.selected { border-color:var(--accent); }
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .controls button, .controls select{flex:1}
+    button{background:var(--accent);border:none;color:#012;padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:inherit}
+    .board-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:480px}
+    .board{position:relative;background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;display:grid;touch-action:none}
+    .piece{position:absolute;border-radius:6px;box-shadow:0 6px 18px rgba(2,6,23,0.6);cursor:grab;user-select:none;touch-action:none}
+    .piece.dragging{cursor:grabbing;z-index:999}
+    .piece.correct{outline:3px solid rgba(6,182,212,0.14)}
+    .hud{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .small{font-size:13px;color:#bcd}
+    .center{display:flex;flex-direction:column;align-items:center;width:100%}
+    footer{position:fixed;left:18px;bottom:18px;font-size:13px;color:#9fb}
+    .win-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,6,23,0.45),rgba(2,6,23,0.75));backdrop-filter:blur(6px);font-size:20px;font-weight:700;}
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Quebra-cabeça </h1>
+
+    <label>Escolha uma imagem:</label>
+    <div class="image-options">
+        <img src="https://i.pinimg.com/1200x/66/82/8b/66828b4609a134c6c3b8c67e5a465759.jpg" class="thumb" />
+        <img src="https://i.pinimg.com/736x/59/5b/5a/595b5a3c32beec5c622da86b27177ee5.jpg" class="thumb" />
+        <img src="https://i.pinimg.com/1200x/05/6e/f1/056ef1d330b6f45cf1aef0ed5fb577a2.jpg" class="thumb" />
+    </div>
+
+    <label>Nível:</label>
+    <select id="levelSelect">
+      <option value="2">Fácil </option>
+      <option value="3" selected>Médio</option>
+      <option value="4">Difícil </option>
+      <option value="5">Expert </option>
+      <option value="6">Lenda </option>
+    </select>
+
+    <div style="height:8px"></div>
+    <div class="controls">
+      <button id="shuffleBtn">Embaralhar</button>
+      <button id="solveBtn" class="ghost">Mostrar solução</button>
+      <button id="resetBtn" class="ghost">Limpar</button>
+    </div>
+
+    <div class="hud small" style="margin-top:12px">
+      <div>Peças: <strong id="piecesCount">0</strong></div>
+      <div style="margin-left:auto">Movimentos: <strong id="moves">0</strong></div>
+    </div>
+
+    <p class="small" style="margin-top:12px">Dica: clique em uma imagem, escolha o nível e clique em "Embaralhar". Arraste as peças até montar a imagem.</p>
+  </div>
+
+  <div class="board-wrap center">
+    <div id="board" class="board" style="width:640px;height:480px"></div>
+  </div>
+
+  
+
+  <script>
+  const board = document.getElementById('board');
+  const levelSelect = document.getElementById('levelSelect');
+  const shuffleBtn = document.getElementById('shuffleBtn');
+  const solveBtn = document.getElementById('solveBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const piecesCountEl = document.getElementById('piecesCount');
+  const movesEl = document.getElementById('moves');
+  const thumbs = document.querySelectorAll('.thumb');
+
+  let img = new Image();
+  let grid = Number(levelSelect.value);
+  let pieces = [];
+  let boardRect = {w:640,h:480};
+  let moves = 0;
+  let solutionPositions = [];
+
+  levelSelect.addEventListener('change', ()=>{
+    grid = Number(levelSelect.value);
+    if(img.src) buildPieces();
+  });
+
+  thumbs.forEach(imgEl => {
+    imgEl.addEventListener('click', () => {
+      thumbs.forEach(t => t.classList.remove('selected'));
+      imgEl.classList.add('selected');
+      loadImage(imgEl.src).then(buildPieces);
+    });
+  });
+
+  function loadImage(src){
+    return new Promise((res,rej)=>{
+      img = new Image();
+      img.onload = ()=> res();
+      img.onerror = rej;
+      img.src = src;
+    });
+  }
+
+  function clearBoard(){
+    pieces.forEach(p=>p.el.remove());
+    pieces = [];
+    solutionPositions = [];
+    moves = 0; updateMoves();
+  }
+
+  function buildPieces(){
+    clearBoard();
+    board.style.width = boardRect.w + 'px';
+    board.style.height = boardRect.h + 'px';
+
+    const pw = boardRect.w / grid;
+    const ph = boardRect.h / grid;
+    board.innerHTML = '';
+
+    const bgSize = `${grid * 100}% ${grid * 100}%`;
+    for(let r=0;r<grid;r++){
+      for(let c=0;c<grid;c++){
+        const index = r*grid + c;
+        const el = document.createElement('div');
+        el.className = 'piece';
+        el.style.width = pw + 'px';
+        el.style.height = ph + 'px';
+        el.style.left = c * pw + 'px';
+        el.style.top = r * ph + 'px';
+        el.style.backgroundImage = `url(${img.src})`;
+        el.style.backgroundSize = bgSize;
+        el.style.backgroundPosition = `${(c/(grid-1))*100}% ${(r/(grid-1))*100}%`;
+        el.dataset.index = index;
+        el.dataset.current = index;
+        board.appendChild(el);
+
+        pieces.push({el, r, c, index});
+        solutionPositions.push({left: c*pw, top: r*ph});
+
+        makeDraggable(el);
+      }
+    }
+    piecesCountEl.textContent = pieces.length;
+    shuffleBtn.disabled = false;
+  }
+
+  function shufflePieces(){
+    const positions = solutionPositions.map(p=>({left:p.left, top:p.top}));
+    for(let i = positions.length -1; i>0; i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [positions[i],positions[j]] = [positions[j],positions[i]];
+    }
+    let same = positions.every((p,i)=> p.left===solutionPositions[i].left && p.top===solutionPositions[i].top);
+    if(same) shufflePieces();
+    pieces.forEach((p, idx)=>{
+      const pos = positions[idx];
+      p.el.style.left = pos.left + 'px';
+      p.el.style.top = pos.top + 'px';
+      p.el.dataset.current = idx;
+      p.el.classList.remove('correct');
+    });
+    moves = 0; updateMoves();
+  }
+
+  function updateMoves(){ movesEl.textContent = moves; }
+
+  function makeDraggable(el){
+    let startX, startY, origX, origY, dragging=false;
+    const onPointerDown = (e)=>{
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      dragging = true;
+      el.classList.add('dragging');
+      startX = e.clientX; startY = e.clientY;
+      origX = parseFloat(el.style.left);
+      origY = parseFloat(el.style.top);
+    };
+    const onPointerMove = (e)=>{
+      if(!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      el.style.left = (origX + dx) + 'px';
+      el.style.top = (origY + dy) + 'px';
+    };
+    const onPointerUp = (e)=>{
+      if(!dragging) return;
+      dragging = false;
+      el.releasePointerCapture(e.pointerId);
+      el.classList.remove('dragging');
+      const pw = boardRect.w / grid;
+      const ph = boardRect.h / grid;
+      let left = parseFloat(el.style.left);
+      let top = parseFloat(el.style.top);
+      left = Math.max(0, Math.min(left, boardRect.w - pw));
+      top = Math.max(0, Math.min(top, boardRect.h - ph));
+      const col = Math.round(left / pw);
+      const row = Math.round(top / ph);
+      const newLeft = col * pw;
+      const newTop = row * ph;
+      const occupying = pieces.find(p=> Math.round(parseFloat(p.el.style.left))===newLeft && Math.round(parseFloat(p.el.style.top))===newTop && p.el!==el);
+      if(occupying){
+        const tempLeft = occupying.el.style.left;
+        const tempTop = occupying.el.style.top;
+        occupying.el.style.left = origX + 'px';
+        occupying.el.style.top = origY + 'px';
+        el.style.left = newLeft + 'px';
+        el.style.top = newTop + 'px';
+      } else {
+        el.style.left = newLeft + 'px';
+        el.style.top = newTop + 'px';
+      }
+      moves++;
+      updateMoves();
+      checkSolved();
+    };
+    el.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+  }
+
+  function checkSolved(){
+    let ok = true;
+    const pw = boardRect.w / grid;
+    const ph = boardRect.h / grid;
+    pieces.forEach(p=>{
+      const left = Math.round(parseFloat(p.el.style.left));
+      const top = Math.round(parseFloat(p.el.style.top));
+      const correct = (left === solutionPositions[p.index].left && top === solutionPositions[p.index].top);
+      if(correct) p.el.classList.add('correct'); else p.el.classList.remove('correct');
+      ok = ok && correct;
+    });
+    if(ok) showWin();
+  }
+
+  function showWin(){
+    const overlay = document.createElement('div');
+    overlay.className = 'win-overlay';
+    overlay.innerHTML = `Parabéns! Montou em ${moves} movimentos.<br/><button id="closeWin" style="margin-top:12px;padding:8px 12px;border-radius:8px;border:none;cursor:pointer">Fechar</button>`;
+    board.appendChild(overlay);
+    document.getElementById('closeWin').addEventListener('click', ()=>overlay.remove());
+  }
+
+  shuffleBtn.addEventListener('click', ()=>{
+    if(pieces.length===0) return alert('Escolha uma imagem primeiro.');
+    shufflePieces();
+  });
+
+  solveBtn.addEventListener('click', ()=>{
+    pieces.forEach(p=>{
+      const pos = solutionPositions[p.index];
+      p.el.style.left = pos.left + 'px';
+      p.el.style.top = pos.top + 'px';
+      p.el.classList.add('correct');
+    });
+    moves = 0; updateMoves();
+  });
+
+  resetBtn.addEventListener('click', ()=>{
+    clearBoard(); board.innerHTML = '';
+  });
+  </script>
+  <button onclick="window.location.href=`areakids.html`">Voltar</button>
+</body>
+</html>

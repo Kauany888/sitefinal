@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login e Cadastro - Corrida Turbo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #ffcc00;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    input {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #ffcc00;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffaa00;
+    }
+
+    .link {
+      margin-top: 10px;
+      color: #ccc;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+    #logo {
+     width: 100px;        
+     height: 100px;       
+     border-radius: 10px;
+      
+}
+
+  </style>
+</head>
+<body>
+
+  
+  <h1>Racer Verse</h1><img id="logo" src="unnamed.png">
+
+  <!-- FORMULÁRIO DE LOGIN -->
+  <form id="loginForm">
+    <h2>Entrar</h2>
+    <input type="text" id="loginNome" placeholder="Usuário" required>
+    <input type="password" id="loginSenha" placeholder="Senha" required>
+    <button type="submit">Entrar</button>
+    <p class="link" onclick="mostrarCadastro()">Não tem conta? Cadastre-se</p>
+  </form>
+
+  <!-- FORMULÁRIO DE CADASTRO -->
+  <form id="cadastroForm" class="hidden">
+    <h2>Cadastrar</h2>
+    <input type="text" id="cadastroNome" placeholder="Novo usuário" required>
+    <input type="password" id="cadastroSenha" placeholder="Nova senha" required>
+    <button type="submit">Cadastrar e Entrar</button>
+    <p class="link" onclick="mostrarLogin()">Já tem conta? Faça login</p>
+  </form>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const cadastroForm = document.getElementById('cadastroForm');
+
+    // Mostra formulário de cadastro
+    function mostrarCadastro() {
+      loginForm.classList.add('hidden');
+      cadastroForm.classList.remove('hidden');
+    }
+
+    // Mostra formulário de login
+    function mostrarLogin() {
+      cadastroForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+    }
+
+    // Cadastro
+    cadastroForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('cadastroNome').value;
+      const senha = document.getElementById('cadastroSenha').value;
+
+      localStorage.setItem('usuario', nome);
+      localStorage.setItem('senha', senha);
+
+      alert('Cadastro realizado com sucesso!');
+      window.location.href = "index1.html"; // Redireciona automaticamente
+    });
+
+    // Login
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('loginNome').value;
+      const senha = document.getElementById('loginSenha').value;
+
+      const nomeSalvo = localStorage.getItem('usuario');
+      const senhaSalva = localStorage.getItem('senha');
+
+      if (nome === nomeSalvo && senha === senhaSalva) {
+        alert('Login realizado com sucesso!');
+        window.location.href = "index1.html";
+      } else {
+        alert('Usuário ou senha incorretos!');
+      }
+    });
+  </script>
+
+</body>
+</html>

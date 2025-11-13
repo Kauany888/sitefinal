@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pegue o Carro 🚗</title>
+<style>
+body {
+  background: linear-gradient(180deg, #012b47, #034b7b);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 30px;
+  color: #fff;
+}
+
+h1 {
+  font-size: 40px;
+  color: #ffeb3b;
+  text-align: center;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+#jogo {
+  width: 90vw;
+  max-width: 900px;
+  height: 70vh;
+  border: 4px solid #ffb300;
+  border-radius: 20px;
+  position: relative;
+  background: linear-gradient(#bde0fe, #a0d8ef);
+  overflow: hidden;
+}
+
+#carro {
+  position: absolute;
+  width: 120px; /* carro maior */
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+#carro:active {
+  transform: scale(0.95);
+}
+
+.bomba {
+  position: absolute;
+  font-size: 50px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s;
+}
+
+.bomba:active {
+  transform: scale(0.9);
+}
+
+#info {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+#mensagemFinal {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
+  display: none;
+  text-align: center;
+}
+
+button {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ffb300, #ffd84d);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #ffd84d, #ffb300);
+  transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+<h1>Pegue o Carro!</h1>
+
+<div id="jogo">
+  <img id="carro" src="brain.png" alt="Carro" />
+</div>
+
+<div id="info">
+  ⏱️ Tempo: <span id="tempo">30</span>s | Pontos: <span id="pontos">0</span>
+</div>
+
+<div id="mensagemFinal"></div>
+
+<button id="reiniciar">🔄 Jogar novamente</button>
+<button onclick="window.location.href='areakids.html'">Voltar</button>
+
+<audio id="somBuzina" src="https://actions.google.com/sounds/v1/transportation/car_horn_short.ogg" preload="auto"></audio>
+<audio id="somExplosao" src="https://actions.google.com/sounds/v1/explosions/explosion.ogg" preload="auto"></audio>
+<audio id="musicaFundo" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c4a1e5ff9b.mp3?filename=happy-kids-110734.mp3" loop preload="auto"></audio>
+
+<script>
+const carroEl = document.getElementById('carro');
+const jogo = document.getElementById('jogo');
+const pontosEl = document.getElementById('pontos');
+const tempoEl = document.getElementById('tempo');
+const mensagemFinal = document.getElementById('mensagemFinal');
+const botaoReiniciar = document.getElementById('reiniciar');
+
+const somBuzina = document.getElementById('somBuzina');
+const somExplosao = document.getElementById('somExplosao');
+const musicaFundo = document.getElementById('musicaFundo');
+
+let pontos = 0;
+let tempoRestante = 30;
+let intervaloCarro, intervaloTempo, intervaloBomba;
+let jogando = false;
+
+const MAX_BOMBAS_SIMULTANEAS = 3;
+const PENALIDADE = 2;
+
+// Função para posição aleatória dentro da área do jogo
+function posicaoAleatoria(larguraEl, alturaEl) {
+  const largura = jogo.clientWidth - larguraEl;
+  const altura = jogo.clientHeight - alturaEl;
+  return {
+    x: Math.random() * largura,
+    y: Math.random() * altura
+  };
+}
+
+// Mover o carro aleatoriamente
+function moverCarro() {
+  const pos = posicaoAleatoria(carroEl.clientWidth, carroEl.clientHeight);
+  carroEl.style.left = `${pos.x}px`;
+  carroEl.style.top = `${pos.y}px`;
+}
+
+// Criar bomba
+function criarBomba() {
+  const bombasAtuais = jogo.querySelectorAll('.bomba').length;
+  if (bombasAtuais >= MAX_BOMBAS_SIMULTANEAS) return;
+
+  const bomba = document.createElement('div');
+  bomba.className = 'bomba';
+  bomba.innerText = '💣';
+  bomba.title = `Clique na bomba! - Perde ${PENALIDADE} pontos`;
+  jogo.appendChild(bomba);
+
+  // 25% de chance de pegadinha sobre o carro
+  let pos;
+  if (Math.random() < 0.25) {
+    pos = {
+      x: parseFloat(carroEl.style.left),
+      y: parseFloat(carroEl.style.top)
+    };
+  } else {
+    pos = posicaoAleatoria(64, 64);
+  }
+  bomba.style.left = `${pos.x}px`;
+  bomba.style.top = `${pos.y}px`;
+
+  const onClick = (ev) => {
+    if (!jogando) return;
+    somExplosao.currentTime = 0;
+    somExplosao.play().catch(()=>{});
+    pontos = Math.max(0, pontos - PENALIDADE);
+    pontosEl.textContent = pontos;
+    bomba.removeEventListener('click', onClick);
+    if (bomba.parentNode) bomba.parentNode.removeChild(bomba);
+  };
+
+  bomba.addEventListener('click', onClick);
+
+  const tempoVida = 4000 + Math.random() * 3000;
+  const removerTimeout = setTimeout(() => {
+    if (bomba.parentNode) bomba.parentNode.removeChild(bomba);
+  }, tempoVida);
+
+  bomba.cleanup = () => {
+    clearTimeout(removerTimeout);
+    bomba.removeEventListener('click', onClick);
+    if (bomba.parentNode) bomba.parentNode.removeChild(bomba);
+  };
+}
+
+// Clique no carro
+carroEl.addEventListener('click', () => {
+  if (!jogando) return;
+  pontos++;
+  pontosEl.textContent = pontos;
+  somBuzina.currentTime = 0;
+  somBuzina.play();
+  moverCarro();
+});
+
+// Iniciar jogo
+function iniciarJogo() {
+  pontos = 0;
+  tempoRestante = 30;
+  pontosEl.textContent = pontos;
+  tempoEl.textContent = tempoRestante;
+  mensagemFinal.style.display = 'none';
+  jogando = true;
+
+  moverCarro();
+
+  clearInterval(intervaloCarro);
+  clearInterval(intervaloTempo);
+  clearInterval(intervaloBomba);
+
+  intervaloCarro = setInterval(moverCarro, 1500);
+  intervaloBomba = setInterval(criarBomba, 2000);
+
+  intervaloTempo = setInterval(() => {
+    tempoRestante--;
+    tempoEl.textContent = tempoRestante;
+    if (tempoRestante <= 0) finalizarJogo();
+  }, 1000);
+
+  musicaFundo.volume = 0.3;
+  musicaFundo.play().catch(()=>{});
+}
+
+// Finalizar jogo
+function finalizarJogo() {
+  jogando = false;
+  clearInterval(intervaloCarro);
+  clearInterval(intervaloTempo);
+  clearInterval(intervaloBomba);
+  mensagemFinal.innerHTML = `🎉 Parabéns! Você pegou <strong>${pontos}</strong> carros!`;
+  mensagemFinal.style.display = 'block';
+  musicaFundo.pause();
+
+  // Remove bombas restantes
+  jogo.querySelectorAll('.bomba').forEach(b => b.remove());
+}
+
+botaoReiniciar.addEventListener('click', iniciarJogo);
+
+iniciarJogo();
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO de Carros 🚗🔥</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle, #1a1a1a, #000);
+      color: white;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      color: #ffcc00;
+      text-shadow: 2px 2px 5px #000;
+      margin: 10px 0;
+    }
+
+    #turno {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    #vencedor {
+      font-size: 26px;
+      color: #00ff88;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* === ÁREA PRINCIPAL === */
+    .area-jogo {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      padding: 10px;
+    }
+
+    .mao {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .carta {
+      width: 110px;
+      height: 150px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 22px;
+      border: 2px solid #000;
+      cursor: pointer;
+      transition: transform 0.2s;
+      overflow: hidden;
+    }
+
+    .carta:hover {
+      transform: scale(1.08);
+    }
+
+    .vermelha { background: #e63946; }
+    .azul { background: #1d3557; }
+    .verde { background: #2a9d8f; }
+    .amarela { background: #e9c46a; color: #111; }
+
+    .imagem-carta {
+      background: #fff;
+      width: 90px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .imagem-carta img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mesa {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    #carta-mesa {
+      width: 130px;
+      height: 180px;
+    }
+
+    #comprar {
+      background: #ffcc00;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #111;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    #voltar {
+      background: #ffcc00;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #111;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    #comprar:hover {
+      background: #ffdd33;
+    }
+
+    .titulo {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jogo de cartas</h1>
+  <div id="turno">Vez do Jogador 1</div>
+
+  <div class="area-jogo">
+    <div>
+      <div class="titulo">Jogador 1</div>
+      <div id="mao2" class="mao"></div>
+    </div>
+
+    <div class="mesa">
+      <div class="titulo">Carta na Mesa</div>
+      <div id="carta-mesa" class="carta">?</div>
+    </div>
+
+    <div>
+      <div class="titulo">Jogador 2</div>
+      <div id="mao1" class="mao"></div>
+    </div>
+  </div>
+
+  <button id="comprar">Comprar Carta</button>
+  <div id="vencedor"></div>
+
+  <script>
+    const imagens = {
+      vermelha: "https://i.pinimg.com/736x/e9/d8/07/e9d8073a0b2371fdf0ca8dffe611b6a0.jpg", // Relâmpago McQueen
+      azul: "https://i.pinimg.com/736x/e9/d8/07/e9d8073a0b2371fdf0ca8dffe611b6a0.jpg",     // Skyline
+      verde: "https://i.pinimg.com/736x/e9/d8/07/e9d8073a0b2371fdf0ca8dffe611b6a0.jpg",    // Camaro
+      amarela: "https://i.pinimg.com/736x/e9/d8/07/e9d8073a0b2371fdf0ca8dffe611b6a0.jpg"   // Porsche
+    };
+
+    const cores = ['vermelha', 'azul', 'verde', 'amarela'];
+    let baralho = [];
+    let mao1 = [], mao2 = [];
+    let cartaMesa = null;
+    let turno = 1;
+
+    function criarBaralho() {
+      baralho = [];
+      for (let cor of cores) {
+        for (let n = 0; n <= 9; n++) {
+          baralho.push({ cor, numero: n });
+        }
+      }
+      baralho.sort(() => Math.random() - 0.5);
+    }
+
+    function comprarCarta() {
+      return baralho.pop();
+    }
+
+    function iniciarJogo() {
+      criarBaralho();
+      for (let i = 0; i < 5; i++) {
+        mao1.push(comprarCarta());
+        mao2.push(comprarCarta());
+      }
+      cartaMesa = comprarCarta();
+      atualizarTela();
+    }
+
+    function atualizarTela() {
+      document.getElementById("mao1").innerHTML = renderizarMao(mao1, 1);
+      document.getElementById("mao2").innerHTML = renderizarMao(mao2, 2, true);
+      document.getElementById("carta-mesa").className = `carta ${cartaMesa.cor}`;
+      document.getElementById("carta-mesa").innerHTML = `
+        <div class="imagem-carta"><img src="${imagens[cartaMesa.cor]}"></div>
+        <span>${cartaMesa.numero}</span>
+      `;
+      document.getElementById("turno").textContent = `Vez do Jogador ${turno}`;
+      verificarVencedor();
+    }
+
+    function renderizarMao(mao, jogador, ocultar = false) {
+      return mao.map((carta, i) => `
+        <div class="carta ${carta.cor}" onclick="${jogador === 1 ? `jogarCarta(${jogador}, ${i})` : ''}">
+          <div class="imagem-carta">
+            ${ocultar ? '<img src="https://i.pinimg.com/1200x/cf/c1/77/cfc1776ce49763374c1e95e5b8eea643.jpg">' : `<img src="${imagens[carta.cor]}">`}
+          </div>
+          <span>${ocultar ? '?' : carta.numero}</span>
+        </div>
+      `).join('');
+    }
+
+    function jogarCarta(jogador, indice) {
+      if (jogador !== turno) return alert("Não é sua vez!");
+
+      const carta = jogador === 1 ? mao1[indice] : mao2[indice];
+
+      if (carta.cor === cartaMesa.cor || carta.numero === cartaMesa.numero) {
+        cartaMesa = carta;
+        if (jogador === 1) mao1.splice(indice, 1);
+        else mao2.splice(indice, 1);
+        turno = 2;
+        atualizarTela();
+        setTimeout(turnoComputador, 1000);
+      } else {
+        alert("Essa carta não combina!");
+      }
+    }
+
+    function turnoComputador() {
+      if (turno !== 2) return;
+
+      const cartaJogavel = mao2.find(c => c.cor === cartaMesa.cor || c.numero === cartaMesa.numero);
+      if (cartaJogavel) {
+        cartaMesa = cartaJogavel;
+        mao2.splice(mao2.indexOf(cartaJogavel), 1);
+      } else {
+        mao2.push(comprarCarta());
+      }
+
+      turno = 1;
+      atualizarTela();
+    }
+
+    document.getElementById("comprar").addEventListener("click", () => {
+      if (turno === 1) {
+        mao1.push(comprarCarta());
+        turno = 2;
+        atualizarTela();
+        setTimeout(turnoComputador, 1000);
+      }
+    });
+
+    function verificarVencedor() {
+      if (mao1.length === 0) {
+        document.getElementById("vencedor").textContent = "🏆 Jogador 1 venceu!";
+        desativarJogo();
+      } else if (mao2.length === 0) {
+        document.getElementById("vencedor").textContent = "🏆 Computador venceu!";
+        desativarJogo();
+      }
+    }
+
+    function desativarJogo() {
+      document.getElementById("comprar").disabled = true;
+      document.getElementById("turno").textContent = "Fim de jogo!";
+    }
+
+    iniciarJogo();
+  </script>
+   <button id="voltar" class="btn" onclick="window.location.href='areakids.html'"> Voltar</button>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RacerVerse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ====== GERAL ====== */
+body {
+  background: linear-gradient(180deg, #012b47, #034b7b);
+  background-attachment: fixed;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ====== NAVBAR ====== */
+.navbar.bg-light {
+  background-color: #001e31 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.navbar .nav-link {
+  color: #f5f5f5 !important;
+}
+.navbar .nav-link:hover {
+  color: #ffcc00 !important;
+}
+
+/* ====== MENU CATEGORIAS ====== */
+.menu-temas {
+  background: linear-gradient(145deg, #002a44, #001d33);
+  border: 2px solid #ffcc00;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  padding: 10px 0;
+  transition: all 0.3s ease-in-out;
+}
+.menu-temas b {
+  color: #ffcc00;
+  font-size: 16px;
+  margin-left: 12px;
+  text-shadow: 0 0 8px #ffcc00;
+}
+.menu-temas a.dropdown-item {
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.menu-temas a.dropdown-item:hover {
+  background: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  transform: translateX(4px);
+}
+.dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.dropdown:hover .menu-temas {
+  box-shadow: 0 0 25px rgba(255, 204, 0, 0.6);
+}
+
+/* ====== PERFIL ====== */
+#profileBall {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: url('perfil.png') center/cover no-repeat;
+  border: 2px solid #ffcc00;
+  box-shadow: 0 0 15px rgba(255,0,0,0.7);
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-left: 15px; /* corrigido para centralizar */
+}
+#profileBall:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255,255,0,0.8);
+}
+
+/* ====== BOTÃO ÁREA KIDS ====== */
+.btn-area-kids {
+  background: linear-gradient(90deg, #ffb300, #ffd84d);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 20px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  transition: all 0.3s ease-in-out;
+}
+
+
+/* ====== ÁREA KIDS ====== */
+.area-kids {
+  text-align: center;
+  padding: 80px 20px;
+  color: white;
+}
+.area-kids h2 {
+  font-size: 40px;
+  color: #ffb300;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+.kids-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.kid-card {
+  border: 3px solid #ffb300;
+  border-radius: 25px;
+  width: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.kid-card:hover {
+  transform: scale(1.08);
+}
+.kid-card img {
+  width: 100%;
+  height: 180px;
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+  object-fit: cover;
+}
+.kid-card h5 {
+  color: #ffb300;
+  font-weight: 900;
+  font-size: 1.4rem;
+  margin-top: 10px;
+}
+.kid-card p {
+  color: #000000;
+  font-size: 0.95rem;
+  padding: 0 10px;
+}
+.kid-card button {
+  background: linear-gradient(90deg, #ffb300, #ffd84d);
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.kid-card button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #ffb300;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  width: 100%;
+  background-color: #002f4b;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  position: relative;
+  left: 0;
+  bottom: 0;
+  margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+  <!-- ====== CABEÇALHO ====== -->
+  <nav class="navbar navbar-light" style="background-color: #02365b;">
+    <div class="container-fluid d-flex align-items-center justify-content-start">
+      <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXdAlvE5sSTschrUYQ1ufib8qMWuKwIYrx636MdxG%2FO2Yxtsnheus9u%2FF5h7L%2BbTdmPSeKFppNvB9EYuLoFz42baI8dp3Bl8THmRUScvl4KGes06VxXZKoClWh3SUVmQ6vZDufGklzTeeZVrZh2IIz9V3NS2D0knaMgXoQT5oetxy5BHZOrsA5obzTUfxZIBa3tkw3MIBaa2iE6nuVSHcGDiwUVk%2FNJfbJ2BpcLKo%2B%2FqGTkObhYDNj60CkWqYWSEfLbjuoWZbbFO17hURRibwyoYq96egjvCexF6j27m8CRmunppkEGQMZMOaTse5ppGEJ%2BGNQVtynDUWqzgRWTkfUuQPPZwuSTmxoGVMLIW7wcUhhWXVfmk9ufxtp4G4nwDNk7fcilLhm%2F%2Fi5ZtmGCJjNu97zODwgeJ2GulP27vXVEb3d7DPdM4ZRURN0tKhHeslalVwl%2Bgwur2HvIL%2BExPhboAWnh%2Fz%2BnKiEHgWSYbaian%2FDNyaYtkw64M5tw79Z5fl%2BJ3t7MP5l%2FK8BAMZr7GnXEoGNx3evhCkAIzMK75HXBfJQSSyCdADqs5mf8zKdwspucuRpD2blzGhqpQqJjCFKR1gV4uNtz63Bg&allow_caching=true&sz=w512" alt="Logo" width="70" height="70" class="me-2" />
+      <h1 style="color: rgb(255, 221, 0); font-family:'Times New Roman', Times, serif; margin: 0;">RacerVerse</h1>
+    </div>
+  </nav>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item d-flex align-items-center ms-3">
+          <a href="perfil1.html" id="profileBall" title="Assistente RacerVerse"></a>
+        </li>
+        <li class="nav-item"><a class="nav-link active" href="index1.html"><b>Home</b></a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown">Categorias</a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <div class="menu-temas">
+              <li><a class="dropdown-item" href="#"><b>Temas</b></a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="velozesefuriosos.html">Velozes e Furiosos</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="mcqueen.html">McQueen</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="divergentes.html">Divergentes</a></li>
+            </div>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link text-muted" href="Loja.html">Loja</a></li>
+        <li class="nav-item"><a class="nav-link text-muted" href="sistema.html">Sistema IA</a></li>
+      </ul>
+      <div class="d-flex align-items-center">
+        <button class="btn-area-kids" onclick="window.location.href='areakids.html'">Área Kids</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== ÁREA KIDS ====== -->
+  <section class="area-kids">
+    <h2>Brincadeiras RacerVerse Kids</h2>
+    <div class="kids-container">
+      <div class="kid-card">
+        <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEUZWx90cLavewmIqSIlP%2BPnAQ1uFQRguhpyLvST2401E38E%2FtilBrYJsa%2Bc4hEm8pPxzEBksTGr9roY4zqf82%2FifCVVSP4dDenmvqcTptq4vqt7cc3dKmsnaYXGAQTBs4Em663ZyjZcczyvI%2FNFjCNKv7q9b%2BvkJez6%2BQecEOJArO92zXRpZ8sqwijHvlUc1gKZCgZ9oOWed5x%2FwmeW2E12bErVbCkRmxqZtfQANIHwKgfkaukyWt3mgxl1lEg09m9KDsiAl9aZOIUA3fzCygmLdmNh2gQfDlk5QvcOXlTbNvUBs0hvnGlKsnyG%2Fuf3tJX7gDw6XscaNk11Ed4MKNQjYsheEPk0H15JToVl%2FDkUI41X4QcvcCCXgvypkN6odtDvdFBe9M79a%2BjugNklqZUFI86FFRD1n1B3jXHCEP3k0NgzFGfF7kP8lgqHvwJAsvJVylJGdRnhWJxc4MLuuyr5QHw4fdFEf6CUq0HYUHjzy9GBqvWjLeYg2I1sMX%2FMQA8Ejwb995wsasaD61SAKhU1bwKPZKbMyMDfIKLu5fTmCK6gVYBWiHtfEHnW9vQs5s%2FvdZhVfLy6qh0P9WdnpTxoGvYpxdLWWRfN&allow_caching=true&sz=w512" alt="Desenhar">
+        <h5>Pegue o Carro</h5>
+        <p>Desafio pegue o carro!</p>
+        <button onclick="window.location.href=`pegueocarro.html`">Começar</button>
+      </div>
+
+      <div class="kid-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Jigsaw.svg" alt="Colorir">
+        <h5>Quebra-Cabeça</h5>
+        <p>Escolha um modelo e faça.</p>
+        <button onclick="window.location.href=`quebra-cabeça.html`">Brincar</button>
+      </div>
+
+      <div class="kid-card">
+        <img src="https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d99139d5cd8d73c02d0021322f2bc9b0/cartas.png" alt="Mini Corrida">
+        <h5>Jogo de Cartas</h5>
+        <p>Dispute com seus amigos!</p>
+        <button onclick="window.location.href=`uno.html`">Brincar</button>
+      </div>
+
+      <div class="kid-card">
+        <img src="https://static.vecteezy.com/system/resources/previews/009/391/427/non_2x/racing-flag-clipart-design-illustration-free-png.png" alt="Mini Corrida">
+        <h5>Mini Corrida</h5>
+        <p>Dispute uma corrida divertida e veja quem chega primeiro!</p>
+        <button onclick="window.location.href=`minicorrida.html`">Jogar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 RacerVerse - Todos os direitos reservados</p>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

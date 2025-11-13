@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RacerVerse</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<div class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Velozes e Furiosos</h2>
+    <p>Deseja comprar este modelo?</p>
+    <div class="buttons">
+      <button class="cancel">Cancelar</button>
+      <button class="buy">Comprar</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  font-family: 'Arial', sans-serif;
+}
+/* === MENU CATEGORIAS ESTILIZADO RACERVERSE === */
+.menu-temas {
+  background: linear-gradient(145deg, #002a44, #001d33);
+  border: 2px solid #ffcc00;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  padding: 10px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Título "Temas" */
+.menu-temas b {
+  color: #ffcc00;
+  font-size: 16px;
+  margin-left: 12px;
+  text-shadow: 0 0 8px #ffcc00;
+}
+
+/* Itens internos */
+.menu-temas a.dropdown-item {
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.menu-temas a.dropdown-item:hover {
+  background: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  transform: translateX(4px);
+}
+
+/* Linha divisória dourada suave */
+.menu-temas hr.dropdown-divider {
+  border-top: 1px solid rgba(255, 204, 0, 0.3);
+  margin: 6px 0;
+}
+/* Remove completamente o fundo e borda padrão do dropdown */
+.dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Efeito hover no bloco inteiro */
+.dropdown:hover .menu-temas {
+  box-shadow: 0 0 25px rgba(255, 204, 0, 0.6);
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #222;
+}
+
+.modal-content p {
+  margin-bottom: 25px;
+  font-size: 16px;
+  color: #555;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.cancel {
+  background: #ccc;
+  color: #333;
+}
+
+button.cancel:hover {
+  background: #bbb;
+}
+
+button.buy {
+  background: #007bff;
+  color: #fff;
+}
+
+button.buy:hover {
+  background: #0056b3;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #888;
+}
+
+.close:hover {
+  color: #555;
+}
+</style>
+
+<style>
+body {
+  background: linear-gradient(180deg, #012b47, #034b7b);
+  background-attachment: fixed;
+}
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.video-mcqueen {
+  width: 900px;
+  height: 400px;
+  object-fit: cover; /* mantém o enquadramento bonito */
+  border-radius: 10px; /* opcional */
+}
+.video-velozes {
+  width: 900px;
+  height: 400px;
+  object-fit: cover; /* mantém o enquadramento bonito */
+  border-radius: 10px; /* opcional */
+}
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+footer {
+  width: 100%;
+  background-color: #002f4b;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  position: relative;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+}
+.navbar.bg-light {
+  background-color: #001e31 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.navbar .nav-link {
+  color: #f5f5f5 !important;
+}
+
+.navbar .nav-link:hover {
+  color: #ffcc00 !important;
+}
+.highlight-text {
+  text-align: center;
+  color: #fff;
+  margin: 80px 0;
+  position: relative;
+}
+
+.highlight-text h2 {
+  font-size: 28px;
+  color: #ffcc00;
+  text-shadow: 0 0 15px #ffcc00;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.energy-line {
+  height: 4px;
+  width: 150px;
+  margin: 15px auto 0;
+  background: linear-gradient(90deg, #ffcc00, #ff3300, #ffcc00);
+  animation: flow 2s linear infinite;
+  border-radius: 5px;
+}
+
+@keyframes flow {
+  0% { background-position: 0 0; }
+  100% { background-position: 150px 0; }
+}
+
+.sobre-nos {
+  background: none;
+  padding: 0px;
+}
+.sobre-nos {
+  background: none;
+  padding:0;
+  text-align: left;
+}
+
+.sobre-nos h2 {
+  color: #ffffff;
+  font-size: 3rem;
+  text-shadow: 0 0 20px #ffffff, 0 0 40px #ffffff;
+  letter-spacing: 2px;
+}
+
+.sobre-nos h2 {
+  font-size: 42px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px #ffffff;
+  border-left: 5px solid #ffffff;
+  padding-left: 15px;
+}
+
+.sobre-nos p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: #e8f3ff;
+}
+
+/* Destaques em palavras */
+.sobre-nos strong {
+  color: #ffcc00;
+  text-shadow: 0 0 8px #ffcc00;
+}
+
+/* Efeito de movimento sutil */
+.sobre-nos:hover::before {
+  animation: glowMove 4s infinite alternate;
+}
+
+@keyframes glowMove {
+  from { left: -60px; opacity: 0.4; }
+  to { left: 100%; opacity: 0.8; }
+}
+#profileBall {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: url('perfil.png') center/cover no-repeat;
+  border: 2px solid #ffcc00;
+  box-shadow: 0 0 15px rgba(255,0,0,0.7);
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-left: -45px; /* ajusta a distância horizontal */
+}
+
+#profileBall:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255,255,0,0.8);
+}
+/* ======== BOTÃO DOURADO ÁREA KIDS ======== */
+.btn-area-kids {
+  background: linear-gradient(90deg, #ffb300, #ffd84d);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 20px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-area-kids:hover {
+  background: linear-gradient(90deg, #ffd84d, #ffb300);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+  transform: scale(1.05);
+}
+
+
+
+
+
+</style>
+
+<body style="background-color: #02365b;">
+<!--Inicio logo-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+   
+        <nav class="navbar navbar-light" style="background-color: #02365b;">
+            <div class="container-fluid d-flex align-items-center justify-content-start">
+              <img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXdAlvE5sSTschrUYQ1ufib8qMWuKwIYrx636MdxG%2FO2Yxtsnheus9u%2FF5h7L%2BbTdmPSeKFppNvB9EYuLoFz42baI8dp3Bl8THmRUScvl4KGes06VxXZKoClWh3SUVmQ6vZDufGklzTeeZVrZh2IIz9V3NS2D0knaMgXoQT5oetxy5BHZOrsA5obzTUfxZIBa3tkw3MIBaa2iE6nuVSHcGDiwUVk%2FNJfbJ2BpcLKo%2B%2FqGTkObhYDNj60CkWqYWSEfLbjuoWZbbFO17hURRibwyoYq96egjvCexF6j27m8CRmunppkEGQMZMOaTse5ppGEJ%2BGNQVtynDUWqzgRWTkfUuQPPZwuSTmxoGVMLIW7wcUhhWXVfmk9ufxtp4G4nwDNk7fcilLhm%2F%2Fi5ZtmGCJjNu97zODwgeJ2GulP27vXVEb3d7DPdM4ZRURN0tKhHeslalVwl%2Bgwur2HvIL%2BExPhboAWnh%2Fz%2BnKiEHgWSYbaian%2FDNyaYtkw64M5tw79Z5fl%2BJ3t7MP5l%2FK8BAMZr7GnXEoGNx3evhCkAIzMK75HXBfJQSSyCdADqs5mf8zKdwspucuRpD2blzGhqpQqJjCFKR1gV4uNtz63Bg&allow_caching=true&sz=w512" alt="Logo" width="70" height="70" class="me-2" />
+              <h1 style="color: rgb(255, 221, 0); font-family:'Times New Roman', Times, serif; margin: 0;">RacerVerse</h1>
+            </div>
+            
+          </nav>
+         
+       
+<!--Inicio logo-->          
+      
+    
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+           
+            <li class="nav-item d-flex align-items-center ms-3">
+              <a href="perfil1.html" id="profileBall" class="d-flex align-items-center justify-content-center" title="Assistente RacerVerse">
+                <i class="bi bi-person"></i>
+              </a>
+            </li>
+            
+            
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#"><b>Home</b></a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                 data-bs-toggle="dropdown" aria-expanded="false">
+                Categorias
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <div class="menu-temas">
+                  <li><a class="dropdown-item" href="#"><b>Temas</b></a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="velozesefuriosos.html">Velozes e Furiosos</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="mcqueen.html">Mcqueen</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="divergentes.html">Divergentes</a></li>
+                </div>
+              </ul>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link text-muted" href="Loja.html">Loja</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-muted" href="sistema.html">Sistema IA</a>
+            </li>  
+          </ul>
+          <div class="d-flex align-items-center">
+            <button class="btn-area-kids" type="button" onclick="window.location.href='areakids.html'">
+              Área Kids
+            </button>
+          </div>
+          
+          
+        </div>
+      </div>
+    </nav>
+    <div id="carouselExampleCaptions" class="carousel slide">
+      <div class="carousel-indicators">
+       <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <!--imagem 1-->
+        <div class="carousel-item active">
+          <img src="https://p.turbosquid.com/ts-thumb/wi/zk5MQN/yK85J2GB/1/jpg/1512332950/1920x1080/fit_q87/55092f6ced3fbedbd65e5b3c5188b1cf0b39762e/1.jpg" height="650px" class="d-block w-100" alt="...">
+          <div class="carousel-caption d-none d-md-block" >
+            <h5>Velozes e furiosos</h5>
+            <p>Modelo novo, edição limitada</p>
+            
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="background-color: #02365b;">
+ Ver mais
+</button>
+
+
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Velozes e Furiosos</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+       Deseja comprar este modelo?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button id="botaoComprar" class="btn btn-primary">Comprar</button>
+
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+        <script>
+            document.getElementById("botaoComprar").addEventListener("click", function() {
+              // Fecha o modal corretamente
+              var modal = bootstrap.Modal.getInstance(document.getElementById("staticBackdrop"));
+              if (modal) {
+                modal.hide();
+              }
+          
+              // Redireciona para a seção "Velozes e Furiosos" na loja
+              window.location.href = "loja.html#velozes-furiosos";
+            });
+          </script>
+          
+            
+        <!--final-->
+        <div class="carousel-item">
+          <img src="https://i.pinimg.com/1200x/e2/28/fe/e228fe69ff7baae6471ebb879260ff7a.jpg"height="650px" class="d-block w-100" alt="...">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Novo mapa</h5>
+            <p>Conheca nossos mundos...</p>
+          
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="background-color: #02365b;">
+  Jogar
+</button>
+
+
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Divergentes</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Deseja jogar este jogo?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" style="background-color: #02365b;">Jogar</button>
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+        <!--final-->
+        <div class="carousel-item">
+          <img src="https://i.pinimg.com/1200x/33/30/6a/33306a16d4d8402f321d260d6efaed28.jpg" height="650px" class="d-block w-100" alt="..." >
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Mcqueen</h5>
+            <p>"Eu sou a velocidade"</p>
+            <!-- Button trigger modal -->
+            <a href="mcqueen.html" class="btn btn-primary" style="background-color: #02365b;">Saiba mais...</a>
+
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="staticBackdropLabel">Mcqueen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+       Tem coragem de correr com o katchau
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" style="background-color: #02365b;">Jogar</button>
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+      </div>
+     <!--começo resumo 1-->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <!--<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <!--span class="visually-hidden">Next</span>-->
+      </button>
+    </div>
+    <!-- Page content-->
+    <div class="container mt-5">
+      <div class="row">
+          <div class="col-lg-8">
+              <!-- Post content-->
+              <article>
+                  <!-- Post header-->
+                  <header class="mb-4">
+                    
+                      
+                      <!-- Post categories-->
+                        <!-- Preview image figure-->
+          
+                                      
+                        <section id="sobre" class="sobre-nos">
+                          <div class="container">
+                            <h2>Sobre Nós</h2>
+                            <p>O <strong>RacerVerse</strong> é um universo feito para quem ama velocidade, ação e personalização. Aqui, cada detalhe foi criado para colocar o jogador no centro da corrida — desde a escolha do personagem até o som dos motores rugindo nas pistas mais intensas.</p>
+                        
+                            <p>Na loja, os fãs encontram pacotes inspirados em grandes sagas como <strong>Velozes e Furiosos</strong>, <strong>McQueen</strong> e <strong>Divergente</strong>, com itens exclusivos, efeitos especiais e veículos lendários que transformam cada corrida em uma experiência única.</p>
+                        
+                            <p>Os vídeos trazem o melhor do mundo das corridas: trailers, cenas marcantes, desafios e momentos que mostram a força, a emoção e a energia que definem o RacerVerse.</p>
+                        
+                            <p>E o grande destaque é a opção de montar o seu próprio personagem — escolhendo aparência, estilo, equipamentos e habilidades para competir com personalidade e atitude. Cada piloto é único, e cada pista é uma nova história a ser vencida.</p>
+                          </div>
+                        </section>
+                        
+     
+<!-- Side widgets-->
+<div class="col-lg-4">
+  
+  </div>
+<!-- começo resumo 2-->
+  <!--<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>-->
+  <!--<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>-->
+</div>
+<section id="mcqueen">
+<div class="container mt-5">
+  <div class="row">
+    </section>
+      <div class="col-lg-8">
+          <
+        </button>
+      </div>
+      <div class="highlight-text">
+        <h2>Acelere sua jornada no RacerVerse</h2>
+        <div class="energy-line"></div>
+      </div>
+      <!--começo resumo 3-->
+      
+     
+          <footer class="footer-full">
+            © 2025 RacerVerse | Desenvolvido por Divergentes
+          </footer>
+          
+          <style>
+          .footer-full {
+            position: relative; /* ou fixed, se quiser sempre visível */
+            left: 0;
+            bottom: 0;
+            width: 85vw; /* força ocupar toda a largura da janela */
+            background-color: #002f4b;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin: 0;
+            box-sizing: border-box;
+          }
+          </style>
+          
+          
+
+        
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+
+
+</script>
+<audio id="musicaFundo" loop>
+  <source src="musicafundo (2).mp3" type="audio/mpeg">
+  Seu navegador não suporta áudio.
+</audio>
+
+<audio id="musicaFundo" loop>
+  <source src="musicafundo (2).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musica = document.getElementById('musicaFundo');
+  musica.volume = 0.5;
+
+  document.addEventListener('click', () => {
+    musica.currentTime = 20.27; // ⏩ começa a partir dos 5 segundos
+    musica.play().catch(() => {});
+  });
+</script>
+
+
+</script>
+
+</body>
+</html>
